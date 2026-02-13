@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Lindon HouseBot — Household SMS Reminder Service
+
+Parameters:
+  TwilioAccountSid:
+    Type: String
+    NoEcho: true
+  TwilioAuthToken:
+    Type: String
+    NoEcho: true
+  TwilioFromNumber:
+    Type: String
+  Recipients:
+    Type: String
+    Description: Comma-separated recipient phone numbers
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.12
+    Architectures:
+      - arm64
+    MemorySize: 128
+
+Resources:
+  HouseBotFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.handler
+      CodeUri: .
+      ReservedConcurrentExecutions: 1
+      Environment:
+        Variables:
+          TWILIO_ACCOUNT_SID: !Ref TwilioAccountSid
+          TWILIO_AUTH_TOKEN: !Ref TwilioAuthToken
+          TWILIO_FROM_NUMBER: !Ref TwilioFromNumber
+          RECIPIENTS: !Ref Recipients
+
+  DailyCheck:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: lindon-housebot-DailyCheck
+      ScheduleExpression: "cron(0 21 * * ? *)"
+      ScheduleExpressionTimezone: "America/Los_Angeles"
+      FlexibleTimeWindow:
+        Mode: "OFF"
+      Target:
+        Arn: !GetAtt HouseBotFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeLambda
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt HouseBotFunction.Arn
+
+  SchedulerInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref HouseBotFunction
+      Action: lambda:InvokeFunction
+      Principal: scheduler.amazonaws.com
+      SourceArn: !GetAtt DailyCheck.Arn
+
+Outputs:
+  HouseBotFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt HouseBotFunction.Arn

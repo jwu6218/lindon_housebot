@@ -1,0 +1,17 @@
+enabled: true          # Global kill switch — set to false to stop ALL reminders
+
+defaults:
+  # Recipients are loaded from the RECIPIENTS environment variable
+  # Format: comma-separated phone numbers, e.g. "+15551234567,+15559876543"
+  timezone: "America/Los_Angeles"
+  max_daily_sends: 20  # Safety cap — handler stops sending if this limit is hit
+
+reminders:
+  - name: recycling
+    enabled: true
+    message: "Reminder: Tomorrow is recycling day! Please take the recycling bins out tonight."
+    schedule:
+      type: biweekly
+      day: Tuesday
+      reference_date: "2026-02-03"
+      send_offset_days: -1   # Send Monday evening (night before collection)
