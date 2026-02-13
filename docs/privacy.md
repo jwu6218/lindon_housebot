@@ -18,7 +18,7 @@ Phone numbers are used solely to send household reminder messages via SMS. Messa
 
 ## Data sharing
 
-We do not sell, share, or disclose phone numbers or any personal information to third parties, except as required to deliver SMS messages through our messaging provider (Twilio).
+We do not sell, share, or disclose phone numbers or any personal information to third parties for marketing or any other purpose. Mobile information collected from opted-in users will never be shared with or sold to third parties. The only exception is transmitting phone numbers to our messaging provider (Twilio) as required to deliver SMS messages.
 
 ## Data retention
 
@@ -30,4 +30,4 @@ Recipients can stop receiving messages at any time by replying **STOP** to any m
 
 ## Contact
 
-For questions about this privacy policy, contact Jenny Wu.
+For questions about this privacy policy, contact Jenny Wu at jennyy.w@gmail.com.

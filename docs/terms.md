@@ -26,4 +26,4 @@ You can opt out at any time by replying **STOP** to any message. You will receiv
 
 ## Contact
 
-For questions about this service, contact Jenny Wu.
+For questions about this service, contact Jenny Wu at jennyy.w@gmail.com.
